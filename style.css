@@ -1,0 +1,550 @@
+:root {
+  /* Палитра в духе Slime Rancher */
+  --bg-sky: #e8f7fc;
+  --bg-grass: #c9f0b8;
+  --bg-grass-dark: #a6df8e;
+  --card-bg: #ffffff;
+  --pink-slime: #ff6b9d;
+  --pink-slime-dark: #e04e80;
+  --honey-gold: #ffb703;
+  --mint-accent: #2ec4b6;
+  --text-main: #2b2d42;
+  --text-muted: #6c757d;
+  --border-soft: #dce8ef;
+  --shadow-soft: 0 8px 20px rgba(43, 45, 66, 0.08);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, var(--bg-sky) 0%, #f4fbff 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Тёмная тема («Ночное ранчо») */
+body[data-theme="dark"] {
+  --bg-sky: #111827;
+  --bg-grass: #1a332a;
+  --bg-grass-dark: #254b3d;
+  --card-bg: #1f2937;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-soft: #374151;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme="dark"] {
+  background: linear-gradient(180deg, #0d1321 0%, #162032 100%);
+}
+
+body[data-theme="dark"] .topbar {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme="dark"] .stat-pill {
+  background: #273244;
+}
+
+body[data-theme="dark"] .stat-pill.money {
+  background: rgba(255, 183, 3, 0.14);
+  border-color: rgba(255, 183, 3, 0.4);
+  color: #fcd34d;
+}
+
+body[data-theme="dark"] .stat-pill.slimes {
+  background: rgba(255, 107, 157, 0.15);
+  border-color: rgba(255, 107, 157, 0.4);
+  color: #f9a8d4;
+}
+
+body[data-theme="dark"] .stat-pill.science {
+  background: rgba(46, 196, 182, 0.14);
+  border-color: rgba(46, 196, 182, 0.4);
+  color: #5eead4;
+}
+
+body[data-theme="dark"] .tab,
+body[data-theme="dark"] .decor-slot,
+body[data-theme="dark"] .close-btn {
+  background: #273244;
+  color: var(--text-main);
+}
+
+body[data-theme="dark"] .plot-card {
+  background: rgba(31, 41, 55, 0.92);
+  border-color: #3b6e59;
+}
+
+body[data-theme="dark"] .plot-card.built {
+  border-color: var(--mint-accent);
+}
+
+body[data-theme="dark"] .plot-card.selected {
+  background: #283548;
+  border-color: var(--pink-slime);
+}
+
+body[data-theme="dark"] .plot-number {
+  background: #111827;
+  color: var(--text-muted);
+}
+
+body[data-theme="dark"] .decor-strip {
+  background: rgba(42, 36, 24, 0.85);
+  border-color: #6b5326;
+}
+
+body[data-theme="dark"] .strip-label {
+  color: #fcd34d;
+}
+
+body[data-theme="dark"] .btn-secondary {
+  background: #374151;
+  color: #f3f4f6;
+  box-shadow: 0 4px 0 #1f2937;
+}
+
+body[data-theme="dark"] .food-status.ok {
+  background: rgba(21, 128, 61, 0.25);
+  color: #86efac;
+}
+
+body[data-theme="dark"] .food-status.warn {
+  background: rgba(185, 28, 28, 0.25);
+  color: #fca5a5;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, var(--bg-sky) 0%, #f4fbff 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Верхняя панель --- */
+.topbar {
+  background: var(--card-bg);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, var(--pink-slime), #ff9a76);
+  color: white;
+  font-weight: 900;
+  font-size: 1.2rem;
+  padding: 8px 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--pink-slime-dark);
+}
+
+.logo h1 {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.stats-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: #f4f8fb;
+  border: 2px solid var(--border-soft);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-pill.money {
+  background: #fff9e6;
+  border-color: #ffe082;
+  color: #b27b00;
+}
+
+.stat-pill.slimes {
+  background: #fff0f5;
+  border-color: #ffc2d6;
+  color: #c93b6b;
+}
+
+.stat-pill.science {
+  background: #e6fcf9;
+  border-color: #9bf0e6;
+  color: #16877c;
+}
+
+/* --- Кнопки --- */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn-primary {
+  background: var(--pink-slime);
+  color: white;
+  box-shadow: 0 4px 0 var(--pink-slime-dark);
+}
+
+.btn-primary:hover {
+  background: #ff5790;
+}
+
+.btn-secondary {
+  background: #edf2f7;
+  color: var(--text-main);
+  box-shadow: 0 4px 0 #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* --- Рабочая зона --- */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  padding: 24px 28px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+/* --- Карта ранчо --- */
+.map-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.zone-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  font-family: inherit;
+  font-weight: 800;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: white;
+  color: #2d2e2f;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab.active {
+  background: var(--mint-accent);
+  color: white;
+  box-shadow: 0 4px 10px rgba(46, 196, 182, 0.3);
+}
+
+.food-status {
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.food-status.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.food-status.warn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Игровое поле ранчо */
+.ranch-board {
+  background: radial-gradient(circle at top, #d8f7c8, var(--bg-grass));
+  border: 4px solid var(--bg-grass-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.plots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.plot-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px dashed #95c97f;
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+  min-height: 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plot-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink-slime);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+
+.plot-card.selected {
+  border: 3px solid var(--pink-slime);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.25);
+}
+
+.plot-card.built {
+  border-style: solid;
+  border-color: var(--mint-accent);
+}
+
+.plot-number {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  background: #eef4f8;
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+.plot-icon {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.plot-title {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.plot-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Полоса декора */
+.decor-strip {
+  background: rgba(255, 248, 225, 0.85);
+  border: 2px solid #f2d59b;
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.strip-label {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #8c6218;
+}
+
+.decor-slots {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.decor-slot {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: 50px;
+  border: 2px dashed #d4a359;
+  background: white;
+  color: #7c5819;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.decor-slot:hover, .decor-slot.selected {
+  border-style: solid;
+  border-color: var(--honey-gold);
+  background: #fffbeb;
+  transform: scale(1.04);
+}
+
+/* --- Правая панель (Инспектор) --- */
+.inspector {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--border-soft);
+  height: fit-content;
+  position: sticky;
+  top: 86px;
+}
+
+.inspector-placeholder {
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--text-muted);
+}
+
+.placeholder-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.inspector-placeholder h3 {
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Модальное окно --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 45, 66, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  max-width: 560px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.close-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Адаптивность для планшетов и телефонов */
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .plots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .inspector {
+    position: static;
+  }
+}
+
+@media (max-width: 540px) {
+  .plots-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Оформление зоны «Грот» */
+.ranch-board[data-zone="grotto"] {
+  background: radial-gradient(circle at top, #273854, #182338);
+  border-color: #3b5278;
+}
+
+body[data-theme="dark"] .ranch-board[data-zone="grotto"] {
+  background: radial-gradient(circle at top, #1a2438, #0f1624);
+  border-color: #2d3e5e;
+}
+
+.ranch-board[data-zone="grotto"] .decor-strip {
+  background: rgba(38, 52, 78, 0.88);
+  border-color: #5b78a8;
+}
+
+.ranch-board[data-zone="grotto"] .strip-label {
+  color: #93c5fd;
+}

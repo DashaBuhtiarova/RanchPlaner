@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slime Rancher — Планировщик Ранчо</title>
+  <!-- Подключаем округлый игровой шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя панель навигации и сводки -->
+  <header class="topbar">
+    <div class="logo">
+      <span class="logo-badge">SR</span>
+      <h1>Ранчо-Планировщик</h1>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-pill money" title="Общая стоимость построек и улучшений">
+        <span class="stat-icon">💰</span>
+        <span id="total-newbucks">0</span> <small>NB</small>
+      </div>
+      <div class="stat-pill slimes" title="Всего слаймов на ранчо">
+        <span class="stat-icon">🫧</span>
+        <span id="total-slimes">0</span> <small>слаймов</small>
+      </div>
+      <div class="stat-pill science" title="Ресурсы Слаймонауки для декора">
+        <span class="stat-icon">🧪</span>
+        <span id="total-decor">0</span> <small>декора</small>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-secondary" id="btn-theme" type="button" title="Переключить тему">🌙 Ночь</button>
+      <button class="btn btn-secondary" id="btn-reset" type="button">Сбросить</button>
+      <button class="btn btn-primary" id="btn-summary" type="button">Итоговая смета 📋</button>
+    </div>
+  </header>
+
+  <!-- Основная рабочая область -->
+  <main class="workspace">
+    
+    <!-- Левая часть: Карта ранчо -->
+    <section class="map-container">
+      <div class="map-header">
+        <div class="zone-tabs">
+          <button class="tab active" data-zone="main">🏡 Главное ранчо</button>
+          <button class="tab" data-zone="grotto">🍄 Грот</button>
+          <!--<button class="tab" data-zone="overgrowth" disabled title="Скоро добавим">🌿 Заросли</button>-->
+        </div>
+        <div id="food-warning" class="food-status ok">
+          ✅ Баланс еды в норме
+        </div>
+      </div>
+
+      <!-- Сетка участков и декора -->
+      <div class="ranch-board" id="ranch-board">
+        <!-- Верхний ряд участков -->
+        <div class="plots-grid">
+          <div class="plot-card empty" data-id="plot-1">
+            <span class="plot-number">#1</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+
+          <div class="plot-card empty" data-id="plot-2">
+            <span class="plot-number">#2</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+
+          <div class="plot-card empty" data-id="plot-3">
+            <span class="plot-number">#3</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+
+          <div class="plot-card empty" data-id="plot-4">
+            <span class="plot-number">#4</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+        </div>
+
+        <!-- Центральная тропинка с точками для декора / гаджетов -->
+        <div class="decor-strip">
+          <span class="strip-label">✨ Зона декора и гаджетов:</span>
+          <div class="decor-slots">
+            <button class="decor-slot" data-decor-id="decor-1" title="Установить декор">+ Декор 1</button>
+            <button class="decor-slot" data-decor-id="decor-2" title="Установить декор">+ Декор 2</button>
+            <button class="decor-slot" data-decor-id="decor-3" title="Установить декор">+ Декор 3</button>
+            <button class="decor-slot" data-decor-id="decor-4" title="Установить декор">+ Декор 4</button>
+          </div>
+        </div>
+
+        <!-- Нижний ряд участков -->
+        <div class="plots-grid">
+          <div class="plot-card empty" data-id="plot-5">
+            <span class="plot-number">#5</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+
+          <div class="plot-card empty" data-id="plot-6">
+            <span class="plot-number">#6</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+
+          <div class="plot-card empty" data-id="plot-7">
+            <span class="plot-number">#7</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+
+          <div class="plot-card empty" data-id="plot-8">
+            <span class="plot-number">#8</span>
+            <div class="plot-icon">➕</div>
+            <div class="plot-title">Пустой участок</div>
+            <div class="plot-sub">Нажми, чтобы построить</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Правая часть: Панель настройки (Инспектор) -->
+    <aside class="inspector" id="inspector">
+      <div class="inspector-placeholder" id="inspector-empty">
+        <div class="placeholder-emoji">👈</div>
+        <h3>Выбери участок или слот декора</h3>
+        <p>Кликни на любую карточку на карте ранчо, чтобы выбрать постройку, поселить слаймов или поставить украшение.</p>
+      </div>
+
+      <!-- Контент инспектора (будет заполняться через JS) -->
+      <div class="inspector-content hidden" id="inspector-form">
+        <h2 id="inspector-title">Участок #1</h2>
+        <div id="inspector-body"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Модальное окно с итоговым списком ресурсов -->
+  <div class="modal-backdrop hidden" id="summary-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📋 Смета строительства ранчо</h2>
+        <button class="close-btn" id="close-modal">✖</button>
+      </div>
+      <div class="modal-body" id="summary-content">
+        <p>Пока на ранчо ничего не построено. Добавь загоны или декор!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
